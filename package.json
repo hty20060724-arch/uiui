@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "静态交互式 EEG 监护大屏，适合 Vercel 部署",
-  "type": "module",
   "scripts": {
     "dev": "npx serve .",
     "start": "npx serve .",
-    "build": "echo \"Static site - no build step required\""
+    "build": "node -e \"console.log('Static site - no build step required')\""
   },
   "keywords": [
     "vercel",

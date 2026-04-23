@@ -1,13 +1,10 @@
 {
   "version": 2,
   "name": "minding-eeg-ui",
-  "public": true,
-  "buildCommand": "npm run build",
-  "outputDirectory": ".",
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
