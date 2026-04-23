@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>眠鼎 - 医疗级脑电数据采集监控</title>
+  <meta name="description" content="眠鼎 EEG 交互监控大屏，支持实时脑电波形、睡眠分期、事件标记与患者信息管理。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title">眠鼎 EEG Monitoring</div>
+        <div class="subtitle">HS6901 头带式脑电采集帽 · 失眠数字化闭环管理系统</div>
+      </div>
+      <div class="top-item">
+        <div class="label">患者信息</div>
+        <div class="value" id="patientInfo">张** / ID: MD-240518</div>
+      </div>
+      <div class="top-item">
+        <div class="label">采集时长</div>
+        <div class="value" id="timer">00:00:00</div>
+      </div>
+      <div class="top-item">
+        <div class="label">设备 / 睡眠分期</div>
+        <div class="pill"><span class="dot" id="connDot"></span><span id="connText">已连接</span> · <span id="stageText">N2</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel wave-panel">
+        <div class="section-head">
+          <div>
+            <h2>实时脑电波形图</h2>
+            <div class="mini-meta">点击波形添加事件，点击分期切换睡眠阶段，右侧可编辑患者信息</div>
+          </div>
+          <div class="toolbar">
+            <label>患者
+              <select id="patientSelect">
+                <option value="张** / ID: MD-240518">张** / ID: MD-240518</option>
+                <option value="李** / ID: MD-240519">李** / ID: MD-240519</option>
+                <option value="王** / ID: MD-240520">王** / ID: MD-240520</option>
+              </select>
+            </label>
+            <label>速度 <input id="speedRange" type="range" min="0.5" max="2.5" step="0.1" value="1.0" /></label>
+            <label><input id="freezeGrid" type="checkbox" /> 固定网格</label>
+          </div>
+        </div>
+
+        <div class="wave-row" id="rawRow"><div class="tag">Raw EEG</div><div class="hint">点击此区域记录标记</div><canvas id="rawCanvas"></canvas></div>
+        <div class="wave-row" id="filteredRow"><div class="tag">Filtered Signal</div><div class="hint">拖动速度滑块调整滚动</div><canvas id="filteredCanvas"></canvas></div>
+        <div class="wave-row" id="reconRow"><div class="tag">Reconstructed</div><div class="hint">识别到纺锤波将自动提示</div><canvas id="reconCanvas"></canvas></div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="card">
+          <h3>当前睡眠分期</h3>
+          <div class="stage-grid" id="stageGrid">
+            <div class="stage">Wake</div>
+            <div class="stage">N1</div>
+            <div class="stage active">N2</div>
+            <div class="stage">N3</div>
+            <div class="stage">REM</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>脑电功率频段</h3>
+          <div class="band-bars" id="bands"></div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="num" id="hrVal">72</div>
+            <div class="unit">bpm</div>
+            <div class="caption">实时心率</div>
+          </div>
+          <div class="metric">
+            <div class="num" id="spo2Val">98</div>
+            <div class="unit">%</div>
+            <div class="caption">SpO₂</div>
+          </div>
+        </div>
+
+        <div class="card events">
+          <h3>AI 纺锤波检测</h3>
+          <div class="metrics" style="grid-template-columns: 1fr;">
+            <div class="metric">
+              <div class="num" id="spindleCount">0</div>
+              <div class="caption">累计检测次数</div>
+            </div>
+          </div>
+          <div class="event-list" id="eventList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div class="controls">
+        <button class="primary" id="startBtn">开始采集</button>
+        <button id="pauseBtn">暂停</button>
+        <button class="danger" id="stopBtn">停止并保存</button>
+        <button id="markBtn">标记事件</button>
+        <button id="editPatientBtn">编辑患者</button>
+      </div>
+      <div class="footnote">交互版医疗监护 UI · 可点击、可暂停、可标记、可编辑</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h4>编辑患者信息</h4>
+      <div class="modal-grid">
+        <div class="field"><label>姓名</label><input id="patientName" /></div>
+        <div class="field"><label>患者编号</label><input id="patientId" /></div>
+        <div class="field"><label>年龄</label><input id="patientAge" type="number" /></div>
+        <div class="field"><label>备注</label><input id="patientNote" /></div>
+        <div class="field" style="grid-column: 1 / -1;"><label>临床摘要</label><textarea id="patientSummary"></textarea></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelEditBtn">取消</button>
+        <button class="primary" id="saveEditBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
